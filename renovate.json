@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":configMigration"
+  ],
+  "timezone": "America/Chicago",
+  "schedule": [
+    "before 9am on monday",
+    "before 9am on friday"
+  ],
+  "enabledManagers": ["kustomize", "helm-values"],
+  "includePaths": [
+    "k8s/config/reflector/**",
+    "k8s/config/homepage/**",
+    "k8s/config/monitoring/**"
+  ],
+  "separateMinorPatch": true,
+  "minimumReleaseAge": "14 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 2,
+  "labels": ["dependencies", "renovate"],
+  "packageRules": [
+    {
+      "description": "Majors require Dependency Dashboard approval",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Patches wait 7 days",
+      "matchUpdateTypes": ["patch"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Automerge patch updates for reflector and homepage (monitoring stays manual)",
+      "matchFileNames": [
+        "k8s/config/reflector/**",
+        "k8s/config/homepage/**"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "ignoreTests": true
+    }
+  ]
+}
