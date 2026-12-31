@@ -9,3 +9,4 @@ helmCharts:
     version: 10.0.81
     releaseName: reflector
     namespace: reflector
+    valuesFile: values.yaml
