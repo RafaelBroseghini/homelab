@@ -10,7 +10,7 @@
 
 ## ArgoCD sync policy
 
-Automated **prune and selfHeal are disabled** in [`../../apps/homepage.yaml`](../../apps/homepage.yaml). Sync homepage manually after changes to avoid unexpected rollbacks of live-tuned config.
+Automated **prune and selfHeal are enabled** in [`../../apps/homepage.yaml`](../../apps/homepage.yaml). Keep all dashboard edits in `values.yaml` in git.
 
 ## Secrets (not in git)
 
