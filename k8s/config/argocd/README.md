@@ -14,7 +14,7 @@ ArgoCD deployment via Kustomize, vendored from upstream manifests with local pat
 
 | File | What it does |
 |------|--------------|
-| `base/kustomization.yaml` | Pins image to `v3.6.0-rc1`; dex and notifications controllers are commented out |
+| `base/kustomization.yaml` | Pins image to `v3.6.7`; dex and notifications controllers are commented out |
 | `base/config/argocd-cm.yaml` | Enables `--enable-helm` for Kustomize builds; defines `accounts.homepage` API key account |
 | `base/config/argocd-cmd-params-cm.yaml` | Insecure server mode (TLS at Traefik) |
 | `base/ingress/traefik.yaml` | Host-based Traefik v3 routes (HTTP priority 100, gRPC/h2c priority 110) |
