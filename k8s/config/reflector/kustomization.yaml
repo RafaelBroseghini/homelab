@@ -3,8 +3,9 @@ kind: Kustomization
 
 namespace: reflector
 
-helmChartInflationGenerator:
-  - chartName: reflector
-    chartRepoUrl: https://emberstack.github.io/helm-charts
-    chartVersion: 10.0.81
+helmCharts:
+  - name: reflector
+    repo: https://emberstack.github.io/helm-charts
+    version: 10.0.81
     releaseName: reflector
+    namespace: reflector
