@@ -4,12 +4,12 @@ Issues a wildcard TLS certificate and distributes it to ingress namespaces via [
 
 ## What is deployed
 
-- **Helm chart**: `cert-manager` v1.21.2 from `charts.jetstack.io`
-- **CRDs**: v1.21.2 (`cert-manager.crds.yaml` from the matching GitHub release)
+- **Helm chart**: `cert-manager` v1.22.0 from `charts.jetstack.io`
+- **CRDs**: v1.22.0 (`cert-manager.crds.yaml` from the matching GitHub release)
 - **Certificate**: `rafaelbroseghini` — `*.rafaelbroseghini.com`, secret `rafaelbroseghini-cert`
 - Reflector annotations on the Certificate auto-mirror the secret to `argocd`, `pihole`, `homepage`, and `monitoring`
 
-Intentional jump off EOL v1.14.5. The chart still does not install CRDs (`crds.enabled` defaults to false); apply the matching CRD manifest before syncing.
+The chart does not install CRDs (`crds.enabled` defaults to false); apply the matching CRD manifest before syncing.
 
 ## First-time setup
 
@@ -18,7 +18,7 @@ Intentional jump off EOL v1.14.5. The chart still does not install CRDs (`crds.e
 Helm does not always install CRDs cleanly via ArgoCD on first sync. If cert-manager resources fail with "CRD not found", apply CRDs manually once:
 
 ```bash
-kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.21.2/cert-manager.crds.yaml
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.22.0/cert-manager.crds.yaml
 ```
 
 (Also noted as a comment in `kustomization.yaml`.)
