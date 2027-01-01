@@ -18,7 +18,8 @@
     "k8s/config/reflector/**",
     "k8s/config/homepage/**",
     "k8s/apps/monitoring.yaml",
-    "k8s/config/cert-manager/**"
+    "k8s/config/cert-manager/**",
+    "k8s/config/external-secrets/**"
   ],
   "separateMinorPatch": true,
   "minimumReleaseAge": "14 days",
