@@ -236,12 +236,12 @@ env:
 - name: HOMEPAGE_VAR_GRAFANA_USER
   valueFrom:
     secretKeyRef:
-      name: grafana-credentials
+      name: grafana-admin-credentials
       key: admin-user
 - name: HOMEPAGE_VAR_GRAFANA_PASSWORD
   valueFrom:
     secretKeyRef:
-      name: grafana-credentials
+      name: grafana-admin-credentials
       key: admin-password
 
 resources:

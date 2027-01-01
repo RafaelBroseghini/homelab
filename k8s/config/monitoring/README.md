@@ -10,7 +10,7 @@ Prometheus + Grafana via [kube-prometheus-stack](https://github.com/prometheus-c
 ## Notable settings
 
 - **Alertmanager disabled** (`alertmanager.enabled: false` in `values.yaml`)
-- **Grafana admin secret via ESO** — [`external-secret.yaml`](./external-secret.yaml) syncs `grafana-admin-credentials` (`admin-user`, `admin-password`) every `360h` (15d) from `ClusterSecretStore/homelab-secrets`, and `values.yaml` sets `grafana.admin.existingSecret` so the Helm chart stops regenerating random passwords on every render.
+- **Grafana admin secret via ESO** — `ClusterExternalSecret/grafana-admin-credentials` (in [`../external-secrets/cluster-external-secrets.yaml`](../external-secrets/cluster-external-secrets.yaml)) syncs `grafana-admin-credentials` (`admin-user`, `admin-password`) every `360h` (15d) from `ClusterSecretStore/homelab-secrets` into both `monitoring` and `homepage`, and `values.yaml` sets `grafana.admin.existingSecret` so the Helm chart stops regenerating random passwords on every render.
 
 ## ArgoCD + CRDs
 
