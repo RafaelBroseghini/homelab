@@ -8,6 +8,7 @@ Kustomize (and Helm-in-Kustomize) manifests for each homelab component. All path
 |-----------|-------------|--------|
 | `argocd/` | ArgoCD install (vendored upstream manifests + customizations) | [README](./argocd/README.md) |
 | `cert-manager/` | TLS issuance (Let's Encrypt via DNS-01) | [README](./cert-manager/README.md) |
+| `external-secrets/` | External Secrets Operator (Azure Key Vault sync) | [README](./external-secrets/README.md) |
 | `reflector/` | Mirrors TLS secrets across namespaces | [README](./reflector/README.md) |
 | `pihole/` | Traefik ingress to bare-metal Pi-hole | [README](./pihole/README.md) |
 | `homepage/` | Dashboard (gethomepage) + feed proxy | [README](./homepage/README.md) |
