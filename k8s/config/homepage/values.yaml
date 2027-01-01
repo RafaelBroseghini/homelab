@@ -209,6 +209,8 @@ enableRbac: true
 #             pathType: Prefix
 
 env:
+- name: HOMEPAGE_ALLOWED_HOSTS
+  value: homepage.rafaelbroseghini.com
 - name: HOMEPAGE_VAR_ARGOCD_KEY # homepage user created via argocd-rbac-cm
   valueFrom:
     secretKeyRef:
