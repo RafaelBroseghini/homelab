@@ -5,7 +5,7 @@ Prometheus + Grafana via [kube-prometheus-stack](https://github.com/prometheus-c
 ## Access
 
 - Grafana: `https://grafana.rafaelbroseghini.com`
-- Chart: `kube-prometheus-stack` v80.14.4 (80.x line only; 81.x and 91.x are deferred)
+- Chart: `kube-prometheus-stack` (pinned in [`../../apps/monitoring.yaml`](../../apps/monitoring.yaml) via ArgoCD multi-source Helm)
 
 ## Notable settings
 
@@ -14,9 +14,7 @@ Prometheus + Grafana via [kube-prometheus-stack](https://github.com/prometheus-c
 
 ## ArgoCD + CRDs
 
-Large Prometheus Operator CRDs can cause ArgoCD sync issues. `kustomization.yaml` patches several CRDs with `argocd.argoproj.io/sync-options: Replace=true` to allow clean upgrades.
-
-If a monitoring sync fails after a chart bump, check ArgoCD for CRD replace conflicts before debugging Prometheus itself.
+`monitoring.yaml` uses ArgoCD multi-source (native Helm chart + Git `values.yaml` + local Kustomize `monitors/` and `ingress.yaml`) with `ServerSideApply=true`, avoiding `kustomize --enable-helm` untar collisions and CRD annotation size limits.
 
 ## ServiceMonitors
 
@@ -26,15 +24,12 @@ To monitor a new workload, add a ServiceMonitor under `monitors/` and include it
 
 ## Upgrading
 
-1. Bump `version` in `kustomization.yaml`
+1. Bump `targetRevision` in [`../../apps/monitoring.yaml`](../../apps/monitoring.yaml) (Renovate opens PRs for this; kept manual merge)
 2. Review [chart changelog](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) — CRD and values changes are frequent
-3. Run `kustomize build --enable-helm k8s/config/monitoring` locally and inspect diff
-4. Sync via ArgoCD; watch for CRD replace operations
+3. Merge and let ArgoCD sync via `ServerSideApply=true`
 
 ## Local build
 
 ```bash
-kustomize build --enable-helm k8s/config/monitoring
+kustomize build k8s/config/monitoring
 ```
-
-The `charts/` directory is gitignored and generated on build.

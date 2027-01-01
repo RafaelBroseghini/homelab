@@ -10,10 +10,20 @@ spec:
     namespace: monitoring
     server: https://kubernetes.default.svc
   project: default
-  source:
-    path: k8s/config/monitoring
-    repoURL: https://github.com/rafaelbroseghini/homelab.git
-    targetRevision: HEAD
+  sources:
+    - repoURL: https://github.com/rafaelbroseghini/homelab.git
+      targetRevision: HEAD
+      ref: values
+    - repoURL: https://prometheus-community.github.io/helm-charts
+      chart: kube-prometheus-stack
+      targetRevision: 97.3.1
+      helm:
+        releaseName: monitoring
+        valueFiles:
+          - $values/k8s/config/monitoring/values.yaml
+    - repoURL: https://github.com/rafaelbroseghini/homelab.git
+      targetRevision: HEAD
+      path: k8s/config/monitoring
   ignoreDifferences:
     - kind: Secret
       name: monitoring-grafana
@@ -22,6 +32,7 @@ spec:
         - /data
   syncPolicy:
     syncOptions:
-    - CreateNamespace=true
-    - RespectIgnoreDifferences=true
-    automated:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true
+      - ServerSideApply=true
+    automated: {}
