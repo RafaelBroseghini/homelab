@@ -30,9 +30,14 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Patches wait 7 days",
-      "matchUpdateTypes": ["patch"],
+      "description": "Minors wait 7 days",
+      "matchUpdateTypes": ["minor"],
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Patches wait 3 days",
+      "matchUpdateTypes": ["patch"],
+      "minimumReleaseAge": "3 days"
     },
     {
       "description": "Automerge patch updates for reflector and homepage (monitoring stays manual)",
