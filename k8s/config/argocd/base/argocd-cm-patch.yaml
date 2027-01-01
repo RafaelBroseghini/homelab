@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+data:
+  url: https://argocd.rafaelbroseghini.com
+  kustomize.buildOptions: --enable-helm
+  accounts.operator: login
+  admin.enabled: "true"
+  accounts.homepage: apiKey
+  application.resourceTrackingMethod: annotation
