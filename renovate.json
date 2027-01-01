@@ -14,7 +14,8 @@
   "includePaths": [
     "k8s/config/reflector/**",
     "k8s/config/homepage/**",
-    "k8s/config/monitoring/**"
+    "k8s/config/monitoring/**",
+    "k8s/config/cert-manager/**"
   ],
   "separateMinorPatch": true,
   "minimumReleaseAge": "14 days",
