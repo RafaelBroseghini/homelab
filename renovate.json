@@ -10,11 +10,14 @@
     "before 9am on monday",
     "before 9am on friday"
   ],
-  "enabledManagers": ["kustomize", "helm-values"],
+  "enabledManagers": ["kustomize", "helm-values", "argocd"],
+  "argocd": {
+    "managerFilePatterns": ["/k8s/apps/monitoring\\.yaml$/"]
+  },
   "includePaths": [
     "k8s/config/reflector/**",
     "k8s/config/homepage/**",
-    "k8s/config/monitoring/**",
+    "k8s/apps/monitoring.yaml",
     "k8s/config/cert-manager/**"
   ],
   "separateMinorPatch": true,
