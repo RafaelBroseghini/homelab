@@ -12,19 +12,13 @@
 
 Automated **prune and selfHeal are enabled** in [`../../apps/homepage.yaml`](../../apps/homepage.yaml). Keep all dashboard edits in `values.yaml` in git.
 
-## Secrets (not in git)
+## Secrets (External Secrets Operator)
 
 | Secret | Namespace | Purpose |
 |--------|-----------|---------|
 | `argocd-user` | homepage | ArgoCD API key for the widget (`HOMEPAGE_VAR_ARGOCD_KEY`) |
 
-Create an API token for the `homepage` account in ArgoCD, then:
-
-```bash
-kubectl create secret generic argocd-user -n homepage --from-literal=key=<token>
-```
-
-A template may exist in `ignore/secret.yaml` — that directory is gitignored.
+Synced every `360h` (15d) via [`external-secret.yaml`](./external-secret.yaml) from `ClusterSecretStore/homelab-secrets` (`remoteRef.key: homepage-argocd-token`).
 
 ## Feed proxy
 

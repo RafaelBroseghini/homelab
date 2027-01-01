@@ -13,9 +13,7 @@ Issues a wildcard TLS certificate and distributes it to ingress namespaces via [
 
 ### Issuer and cloud credentials
 
-The ACME `ClusterIssuer`/`Issuer` and Azure DNS solver credentials live in **`ignore/issuer.yaml`** (gitignored). You also need the `azuredns-config` secret in the `cert-manager` namespace with the DNS provider client secret.
-
-Do not commit issuer credentials — keep them in `ignore/` or a secrets manager.
+The ACME `ClusterIssuer`/`Issuer` lives in **`ignore/issuer.yaml`** (gitignored). The `azuredns-config` secret (`client-secret`) is synced every `360h` (15d) via [`external-secret.yaml`](./external-secret.yaml) from `ClusterSecretStore/homelab-secrets`.
 
 ## Upgrading
 

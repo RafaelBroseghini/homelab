@@ -27,6 +27,10 @@ prometheusOperator:
         memory: 64Mi
 
 grafana:
+  admin:
+    existingSecret: grafana-admin-credentials
+    userKey: admin-user
+    passwordKey: admin-password
   resources:
     requests:
       cpu: 25m

@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - monitors/
   - ingress.yaml
+  - external-secret.yaml
