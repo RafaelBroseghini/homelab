@@ -11,3 +11,4 @@ helmCharts:
 
 resources:
   - certificate.yaml
+  - external-secret.yaml

@@ -24,15 +24,8 @@ spec:
     - repoURL: https://github.com/rafaelbroseghini/homelab.git
       targetRevision: HEAD
       path: k8s/config/monitoring
-  ignoreDifferences:
-    - kind: Secret
-      name: monitoring-grafana
-      namespace: monitoring
-      jsonPointers:
-        - /data
   syncPolicy:
     syncOptions:
       - CreateNamespace=true
-      - RespectIgnoreDifferences=true
       - ServerSideApply=true
     automated: {}
