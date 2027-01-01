@@ -11,10 +11,10 @@ spec:
     - kind: Rule
       match: Host(`pihole.rafaelbroseghini.com`)
       services:
-      - name: pihole
-        port: 80
+        - name: pihole
+          port: 8880
       middlewares:
-      - name: redirectscheme
+        - name: redirect-https
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -28,9 +28,7 @@ spec:
     - kind: Rule
       match: Host(`pihole.rafaelbroseghini.com`)
       services:
-      - name: pihole
-        port: 443
-      middlewares:
-      - name: redirectscheme-https
+        - name: pihole
+          port: 8880
   tls:
     secretName: rafaelbroseghini-cert

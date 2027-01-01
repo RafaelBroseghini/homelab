@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pihole
+  namespace: pihole
+spec:
+  ports:
+    - name: http
+      port: 8880
+      targetPort: 8880
+      protocol: TCP
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: pihole
+  namespace: pihole
+  labels:
+    kubernetes.io/service-name: pihole
+addressType: IPv4
+ports:
+  - name: http
+    port: 8880
+    protocol: TCP
+endpoints:
+  - addresses:
+      - 192.168.1.143
+    conditions:
+      ready: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: pihole
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
