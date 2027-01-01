@@ -5,44 +5,45 @@ image:
 config:
   bookmarks:
   services:
-    - Dashboards:
-      - Traefik:
-          icon: traefik.png
-          href: https://dashboard.rafaelbroseghini.com/dashboard/
-          siteMonitor: https://dashboard.rafaelbroseghini.com/dashboard/
-      - Pihole:
-          icon: pi-hole.png
-          href: https://pihole.rafaelbroseghini.com
-          siteMonitor: https://pihole.rafaelbroseghini.com
-      - ArgoCD:
-          icon: argo-cd.png
-          href: https://argocd.rafaelbroseghini.com
-          siteMonitor: https://argocd.rafaelbroseghini.com
     - Services:
-      - argocd:
+      - ArgoCD:
           description: continuous delivery made easy
           icon: argo-cd.png
           href: https://argocd.rafaelbroseghini.com
+          siteMonitor: https://argocd.rafaelbroseghini.com
           widget:
             type: argocd
             url: https://argocd.rafaelbroseghini.com
             key: "{{HOMEPAGE_VAR_ARGOCD_KEY}}"
-      - pihole:
+      - Pi-hole:
           description: adblocking
           href: https://pihole.rafaelbroseghini.com
           icon: pi-hole.png
+          siteMonitor: https://pihole.rafaelbroseghini.com
           widget:
             type: pihole
             fields: ["queries", "blocked", "blocked_percent", "gravity"]
             url: https://pihole.rafaelbroseghini.com
             version: 6
-      - traefik:
+      - Traefik:
           description: reverse proxy to homelab
           icon: traefik.png
           href: https://dashboard.rafaelbroseghini.com/dashboard/
+          siteMonitor: https://dashboard.rafaelbroseghini.com/dashboard/
           widget:
             type: traefik
             url: https://dashboard.rafaelbroseghini.com
+      - Grafana:
+          description: metrics & dashboards
+          icon: grafana.png
+          href: https://grafana.rafaelbroseghini.com
+          siteMonitor: https://grafana.rafaelbroseghini.com
+          widget:
+            type: grafana
+            version: 2
+            url: https://grafana.rafaelbroseghini.com
+            username: "{{HOMEPAGE_VAR_GRAFANA_USER}}"
+            password: "{{HOMEPAGE_VAR_GRAFANA_PASSWORD}}"
     - ArgoCD:
       - argocd-server:
           icon: argo-cd.png
@@ -81,22 +82,6 @@ config:
           description: argo cd applicationset controller
           namespace: argocd
           app: argocd-applicationset-controller
-          cpu: true
-          memory: true
-          showStats: true
-      - argocd-notifications-controller:
-          icon: argo-cd.png
-          description: argo cd notifications controller
-          namespace: argocd
-          app: argocd-notifications-controller
-          cpu: true
-          memory: true
-          showStats: true
-      - argocd-dex-server:
-          icon: argo-cd.png
-          description: argo cd dex server
-          namespace: argocd
-          app: argocd-dex-server
           cpu: true
           memory: true
           showStats: true
@@ -192,20 +177,28 @@ config:
   settings:
     theme: dark
     title: Homelab
+    cardBlur: md
     background:
       image: https://images.unsplash.com/photo-1483729558449-99ef09a8c325?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
       blur: md # sm, "", md, xl... see https://tailwindcss.com/docs/backdrop-blur
       saturate: 80 # 0, 50, 100... see https://tailwindcss.com/docs/backdrop-saturate
-      brightness: 80 # 0, 50, 75... see https://tailwindcss.com/docs/backdrop-brightness
-      opacity: 80 # 0-100
+      brightness: 45 # 0, 50, 75... see https://tailwindcss.com/docs/backdrop-brightness
+      opacity: 45 # 0-100
     layout:
-      Dashboards:
-        style: row
-        columns: 3
       Services:
+        tab: Overview
         style: row
         columns: 2
-      Kubernetes:
+      ArgoCD:
+        tab: Cluster
+        style: row
+        columns: 3
+      k8s:
+        tab: Cluster
+        style: row
+        columns: 3
+      monitoring:
+        tab: Cluster
         style: row
         columns: 2
 # The service account is necessary to allow discovery of other services
@@ -240,6 +233,16 @@ env:
     secretKeyRef:
       name: argocd-user
       key: key
+- name: HOMEPAGE_VAR_GRAFANA_USER
+  valueFrom:
+    secretKeyRef:
+      name: grafana-credentials
+      key: admin-user
+- name: HOMEPAGE_VAR_GRAFANA_PASSWORD
+  valueFrom:
+    secretKeyRef:
+      name: grafana-credentials
+      key: admin-password
 
 resources:
   requests:
