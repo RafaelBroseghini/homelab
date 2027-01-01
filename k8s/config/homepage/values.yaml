@@ -117,6 +117,30 @@ config:
           cpu: true
           memory: true
           showStats: true
+      - external-secrets:
+          icon: kubernetes.png
+          description: sync secrets from key vault
+          namespace: external-secrets
+          app: external-secrets
+          cpu: true
+          memory: true
+          showStats: true
+      - external-secrets-webhook:
+          icon: kubernetes.png
+          description: external secrets webhook
+          namespace: external-secrets
+          app: external-secrets-webhook
+          cpu: true
+          memory: true
+          showStats: true
+      - external-secrets-cert-controller:
+          icon: kubernetes.png
+          description: external secrets cert controller
+          namespace: external-secrets
+          app: external-secrets-cert-controller
+          cpu: true
+          memory: true
+          showStats: true
     - monitoring:
       - prometheus:
           icon: prometheus.png
