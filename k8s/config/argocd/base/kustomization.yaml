@@ -15,3 +15,6 @@ resources:
 - ./redis
 - ./applicationset-controller
 - ingress/traefik.yaml
+
+patches:
+- path: resources-patch.yaml
